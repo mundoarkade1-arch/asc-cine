@@ -98,20 +98,20 @@ public final class SearchKeyboard {
         TextView tvTitle = new TextView(activity);
         tvTitle.setText(title);
         tvTitle.setTextColor(COLOR_WHITE);
-        tvTitle.setTextSize(20);
+        Ui.textSize(tvTitle, 20);
         tvTitle.setTypeface(tvTitle.getTypeface(), android.graphics.Typeface.BOLD);
         tvTitle.setGravity(Gravity.CENTER);
         root.addView(tvTitle, wrap());
 
         tvText = new TextView(activity);
         tvText.setTextColor(COLOR_WHITE);
-        tvText.setTextSize(26);
+        Ui.textSize(tvText, 26);
         tvText.setGravity(Gravity.CENTER);
         tvText.setSingleLine(true);
         root.addView(tvText, wrap());
 
         tvMessage = new TextView(activity);
-        tvMessage.setTextSize(15);
+        Ui.textSize(tvMessage, 15);
         tvMessage.setGravity(Gravity.CENTER);
         tvMessage.setTextColor(COLOR_NEUTRAL);
         root.addView(tvMessage, wrap());
@@ -152,7 +152,7 @@ public final class SearchKeyboard {
 
         TextView hint = new TextView(activity);
         hint.setText("Segure o OK numa vogal ou no N para ver os acentos.");
-        hint.setTextSize(14);
+        Ui.textSize(hint, 14);
         hint.setGravity(Gravity.CENTER);
         hint.setTextColor(COLOR_NEUTRAL);
         root.addView(hint, wrap());
@@ -228,7 +228,7 @@ public final class SearchKeyboard {
         b.setAllCaps(false);
         b.setTextColor(COLOR_WHITE);
         boolean single = label.length() == 1;
-        b.setTextSize(single ? 20 : 16);
+        Ui.textSize(b, single ? 20 : 16);
         b.setBackground(Glass.selectBg(activity, Glass.LIGHT, 14));
         b.setMinWidth(0);
         b.setMinHeight(0);
@@ -305,6 +305,6 @@ public final class SearchKeyboard {
     }
 
     private int dp(int v) {
-        return (int) (v * activity.getResources().getDisplayMetrics().density + 0.5f);
+        return Ui.dp(activity, v);
     }
 }

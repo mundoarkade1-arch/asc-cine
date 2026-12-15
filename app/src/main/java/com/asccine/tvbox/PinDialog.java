@@ -102,19 +102,19 @@ public final class PinDialog {
         TextView tvTitle = new TextView(activity);
         tvTitle.setText(title);
         tvTitle.setTextColor(COLOR_WHITE);
-        tvTitle.setTextSize(22);
+        Ui.textSize(tvTitle, 22);
         tvTitle.setTypeface(tvTitle.getTypeface(), android.graphics.Typeface.BOLD);
         tvTitle.setGravity(Gravity.CENTER);
         root.addView(tvTitle, wrap());
 
         tvDots = new TextView(activity);
         tvDots.setTextColor(COLOR_WHITE);
-        tvDots.setTextSize(30);
+        Ui.textSize(tvDots, 30);
         tvDots.setGravity(Gravity.CENTER);
         root.addView(tvDots, wrap());
 
         tvMessage = new TextView(activity);
-        tvMessage.setTextSize(16);
+        Ui.textSize(tvMessage, 16);
         tvMessage.setGravity(Gravity.CENTER);
         root.addView(tvMessage, wrap());
         setMessage(message, false);
@@ -152,7 +152,7 @@ public final class PinDialog {
         b.setText(label);
         b.setAllCaps(false);
         b.setTextColor(COLOR_WHITE);
-        b.setTextSize(label.length() == 1 ? 22 : 17);
+        Ui.textSize(b, label.length() == 1 ? 22 : 17);
         b.setBackground(Glass.selectBg(activity, Glass.LIGHT, 14));
         b.setMinWidth(0);
         b.setMinHeight(0);
@@ -213,6 +213,6 @@ public final class PinDialog {
     }
 
     private int dp(int v) {
-        return (int) (v * activity.getResources().getDisplayMetrics().density + 0.5f);
+        return Ui.dp(activity, v);
     }
 }

@@ -25,8 +25,7 @@ final class OutlineNumber extends View {
 
     /** Largura necessária para o texto. */
     int textWidth() {
-        return Math.round(paint.measureText(text)) + getResources().getDisplayMetrics()
-                .densityDpi / 160 * 6;
+        return Math.round(paint.measureText(text)) + Ui.dp(getContext(), 6);
     }
 
     @Override

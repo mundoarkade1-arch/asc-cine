@@ -162,7 +162,7 @@ public class LoginActivity extends Activity {
         e.setHint(hint);
         e.setHintTextColor(C.TEXT3);
         e.setTextColor(C.TEXT);
-        e.setTextSize(22);
+        Ui.textSize(e, 22);
         e.setSingleLine(true);
         e.setInputType(inputType);
         e.setImeOptions(EditorInfo.IME_ACTION_NEXT);

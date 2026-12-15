@@ -26,8 +26,24 @@ final class Ui {
     private Ui() {
     }
 
+    /**
+     * Unidade do app: a tela é tratada como 960 x 540 e tudo (medidas e textos) cresce ou
+     * encolhe junto com ela. Vale o menor dos dois lados, então cabe em qualquer formato
+     * (16:9, 4:3, ultra larga) e em qualquer resolução (720p, 1080p, 4K), sem depender da
+     * densidade que o aparelho informa.
+     */
+    static float unit(Context c) {
+        android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
+        return Math.min(dm.widthPixels / 960f, dm.heightPixels / 540f);
+    }
+
     static int dp(Context c, float v) {
-        return Math.round(v * c.getResources().getDisplayMetrics().density);
+        return Math.round(v * unit(c));
+    }
+
+    /** Tamanho de texto na mesma unidade das medidas (no lugar de setTextSize em sp). */
+    static void textSize(TextView v, float size) {
+        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * unit(v.getContext()));
     }
 
     static int screenW(Context c) {
@@ -80,7 +96,7 @@ final class Ui {
     static TextView text(Context c, CharSequence t, float sp, int color) {
         TextView v = new TextView(c);
         v.setText(t);
-        v.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        textSize(v, sp);
         v.setTextColor(color);
         v.setIncludeFontPadding(false);
         return v;
@@ -97,7 +113,7 @@ final class Ui {
     static TextView button(Context c, CharSequence label, int style) {
         TextView b = new TextView(c);
         b.setText(label);
-        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        textSize(b, 18);
         b.setTypeface(medium(c));
         b.setGravity(Gravity.CENTER);
         b.setSingleLine(true);

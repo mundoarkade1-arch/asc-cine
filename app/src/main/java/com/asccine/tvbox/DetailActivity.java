@@ -69,7 +69,7 @@ public class DetailActivity extends Activity {
     /** Botão menor, para caber mais coisa na tela. */
     private TextView cbtn(String label, int style) {
         TextView t = Ui.button(this, label, style);
-        t.setTextSize(16);
+        Ui.textSize(t, 16);
         t.setPadding(Ui.dp(this, 14), Ui.dp(this, 10), Ui.dp(this, 14), Ui.dp(this, 10));
         t.setEllipsize(TextUtils.TruncateAt.END);
         return t;
