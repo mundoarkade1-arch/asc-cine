@@ -90,6 +90,8 @@ public final class ImageLoader {
     }
 
     private static void loadKey(final ImageView view, final String url) {
+        view.animate().cancel();
+        view.setAlpha(1f);
         view.setImageDrawable(null);
         if (url == null || url.isEmpty() || !isHttp(url)) {
             WANTED.remove(view);
@@ -125,7 +127,10 @@ public final class ImageLoader {
                         }
                         CACHE.put(url, bmp);
                         if (url.equals(WANTED.get(view))) {
+                            // Entra com um fade curto (só quando veio da rede; do cache é na hora).
+                            view.setAlpha(0f);
                             view.setImageBitmap(bmp);
+                            view.animate().alpha(1f).setDuration(150).start();
                         }
                     }
                 });
