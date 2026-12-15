@@ -45,11 +45,15 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * Sem lista (primeira vez): pede a lista. Com lista: primeira vez do aparelho = criar o
+     * Sem lista (primeira vez): usa a lista universal que vem com o app; se o app não tem
+     * lista universal, pede a lista. Com lista: primeira vez do aparelho = criar o
      * primeiro perfil; depois disso, SEMPRE a tela "Quem está assistindo?" (mesmo com um
      * perfil só).
      */
     private void route() {
+        if (Catalog.creds(this) == null) {
+            UniversalList.install(this);
+        }
         if (Catalog.creds(this) == null) {
             startActivity(new Intent(this, LoginActivity.class));
         } else if (Profiles.needsWelcome(this)) {

@@ -17,6 +17,7 @@ import android.widget.TextView;
 /**
  * Entrada na lista: servidor + usuário + senha (Xtream), link M3U, ou código do aparelho
  * (a lista é enviada de longe pelo ASC Admin). A lista é testada ANTES de ser salva.
+ * Se o app veio com a lista universal, há também um botão para voltar a ela.
  */
 public class LoginActivity extends Activity {
 
@@ -136,6 +137,19 @@ public class LoginActivity extends Activity {
         LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(w, -2);
         sl.topMargin = Ui.dp(this, 14);
         col.addView(status, sl);
+
+        // Só aparece se este app veio com a lista universal.
+        if (UniversalList.available(this)) {
+            TextView useDefault = Ui.button(this, "Usar a lista do ASC Cine", Ui.DARK);
+            useDefault.setOnClickListener(v -> {
+                if (UniversalList.install(LoginActivity.this)) {
+                    enter();
+                }
+            });
+            LinearLayout.LayoutParams ul = new LinearLayout.LayoutParams(-2, -2);
+            ul.topMargin = Ui.dp(this, 24);
+            col.addView(useDefault, ul);
+        }
     }
 
     private LinearLayout.LayoutParams tabLp(int left) {
