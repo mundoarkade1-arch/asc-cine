@@ -36,7 +36,6 @@ final class HomeScreen extends Screen {
     private final LinearLayout slotFav;
     private final LinearLayout catBox;
     private volatile boolean dead;
-    private int rowNumber = 1;
     private int topPending;
     private List<XtreamApi.Item> topMovies;
     private List<XtreamApi.Item> topSeries;
@@ -333,12 +332,6 @@ final class HomeScreen extends Screen {
         line1.addView(Ui.accentTagBig(ctx, tag, 22), glp);
         h.addView(line1, new LinearLayout.LayoutParams(-2, -2));
 
-        View underline = new View(ctx);
-        underline.setBackground(Ui.shape(C.GLOW, Ui.dp(ctx, 2), 0, 0));
-        LinearLayout.LayoutParams ulp = new LinearLayout.LayoutParams(Ui.dp(ctx, 200),
-                Ui.dp(ctx, 3));
-        ulp.topMargin = Ui.dp(ctx, 10);
-        h.addView(underline, ulp);
         return h;
     }
 
@@ -451,15 +444,10 @@ final class HomeScreen extends Screen {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.setMargins(Ui.dp(ctx, 36), Ui.dp(ctx, 22), Ui.dp(ctx, 36), Ui.dp(ctx, 6));
         h.setLayoutParams(lp);
-        if (numbered) {
-            h.addView(Ui.title(ctx, String.format(java.util.Locale.US, ".%02d", rowNumber++),
-                    14, C.GLOW));
-        }
         TextView t = Ui.title(ctx, title, 26, C.TEXT);
         t.setSingleLine(true);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(-2, -2);
-        tlp.leftMargin = Ui.dp(ctx, numbered ? 10 : 0);
-        h.addView(t, tlp);
+                h.addView(t, tlp);
         if (tag != null) {
             LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(-2, -2);
             glp.leftMargin = Ui.dp(ctx, 12);
