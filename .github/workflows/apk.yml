@@ -33,18 +33,6 @@ jobs:
         with:
           gradle-version: 8.9
 
-      - name: Embutir a lista universal (vem de um Secret, nao fica no repositorio)
-        env:
-          UL: ${{ secrets.UNIVERSAL_LIST_URL }}
-        run: |
-          if [ -n "$UL" ]; then
-            mkdir -p app/src/main/assets
-            printf '%s' "$UL" | python3 -c "import sys,base64; k=b'ASC-Cine-u1'; d=sys.stdin.buffer.read(); sys.stdout.write(base64.b64encode(bytes(b^k[i%len(k)] for i,b in enumerate(d))).decode())" > app/src/main/assets/u.dat
-            echo "Lista universal embutida."
-          else
-            echo "::warning::Sem o Secret UNIVERSAL_LIST_URL: o app sai SEM lista universal."
-          fi
-
       - name: Compilar o app
         run: gradle assembleRelease --no-daemon
 
