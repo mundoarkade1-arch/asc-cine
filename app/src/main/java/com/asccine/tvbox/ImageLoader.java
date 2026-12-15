@@ -40,7 +40,27 @@ public final class ImageLoader {
     private static final String USER_AGENT = "ASC-Cine/1.0 (Android)";
 
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
-    private static final ExecutorService POOL = Executors.newFixedThreadPool(2);
+    /**
+     * Fila "a mais nova primeiro": ao rolar rápido, as capas que estão na tela agora passam
+     * na frente das que já saíram. Threads com prioridade baixa para não atrasar o controle.
+     */
+    private static final ExecutorService POOL = new java.util.concurrent.ThreadPoolExecutor(
+            3, 3, 0L, java.util.concurrent.TimeUnit.MILLISECONDS,
+            new java.util.concurrent.LinkedBlockingDeque<Runnable>() {
+                @Override
+                public boolean offer(Runnable r) {
+                    return offerFirst(r);
+                }
+            },
+            new java.util.concurrent.ThreadFactory() {
+                @Override
+                public Thread newThread(Runnable r) {
+                    Thread t = new Thread(r, "img");
+                    t.setPriority(Thread.MIN_PRIORITY);
+                    t.setDaemon(true);
+                    return t;
+                }
+            });
 
     private static final LruCache<String, Bitmap> CACHE =
             new LruCache<String, Bitmap>(CACHE_BYTES) {
